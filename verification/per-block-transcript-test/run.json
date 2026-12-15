@@ -1,0 +1,26 @@
+{
+  "seed": "42",
+  "first_block": "0",
+  "last_block": "2882",
+  "sampled_blocks": [
+    "2619"
+  ],
+  "source_sha256": {
+    "random-blocks.py": "c0a3b8d20c3df2cab5ab4f10966ba7d18a7c50f6ea0ed4e93d20faa143d58fe3",
+    "erdos-ternary-gpu.py": "3cf9c2bb81fa2b517caca3f3ea2f56a74272a999784f4013708b782b19d21bc6",
+    "erdos-ternary-gpu.cu": "e454e5624b4200477790dcce0286264f2680ea1a804877eeda981993a250f35d"
+  },
+  "results": [
+    {
+      "block": "2619",
+      "first_exponent": "48312022729045315682304",
+      "last_exponent": "48330469473119025233919",
+      "exit_code": 0,
+      "transcript": "block-2619.log",
+      "transcript_sha256": "659a29b7f2c84a8ad782d42037a0f6ce2f99259c8355c6824b1a4c14f927ab05",
+      "seconds": 23.57298439999795
+    }
+  ],
+  "status": "complete",
+  "seconds": 23.574458899998717
+}

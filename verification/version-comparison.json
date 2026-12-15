@@ -1,0 +1,43 @@
+{
+  "seed": 406,
+  "sampled_blocks": [
+    1724,
+    1707
+  ],
+  "old_sha256": {
+    "tree8.py": "b5224b2034da01d9ab2265c604a2f123ed56c6cd0b4825c2a166b3b9332a58e2",
+    "tree8.cu": "bc663c57ca26d92d35a2e114365a9bc09ef0972dac37fe00e8f0ad825aa00064"
+  },
+  "updated_sha256": {
+    "erdos-ternary-gpu.py": "3cf9c2bb81fa2b517caca3f3ea2f56a74272a999784f4013708b782b19d21bc6",
+    "erdos-ternary-gpu.cu": "e454e5624b4200477790dcce0286264f2680ea1a804877eeda981993a250f35d"
+  },
+  "results": [
+    {
+      "block": 1724,
+      "first": "31802186783075266985984",
+      "last": "31820633527148976537599",
+      "common_gpu78_candidates": 254411,
+      "common_gpu78_offsets_sha256": "25d09409c6b56b954f7b92fbc56019316034636fd3ba8cdd8905942adc38a246",
+      "updated_gpu114_candidates": 0,
+      "independently_confirmed_early_rejections": 254411,
+      "old_exit": 0,
+      "updated_exit": 0,
+      "old_seconds": 26.10818339999969,
+      "updated_seconds": 23.973737700001948
+    },
+    {
+      "block": 1707,
+      "first": "31488592133822204608512",
+      "last": "31507038877895914160127",
+      "common_gpu78_candidates": 255422,
+      "common_gpu78_offsets_sha256": "2458fed884c9f5fbb200945a7954bcba0ff92181811d6e0bc4b08bd34d9ace71",
+      "updated_gpu114_candidates": 0,
+      "independently_confirmed_early_rejections": 255422,
+      "old_exit": 0,
+      "updated_exit": 0,
+      "old_seconds": 25.38435980000213,
+      "updated_seconds": 23.910160100000212
+    }
+  ]
+}

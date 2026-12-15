@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{6.5in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\textheight}{8.3in}
+\setlength{\footskip}{12pt}
+\usepackage[hidelinks]{hyperref}
+\title{A GPU computation for Erd\H{o}s's ternary-digit conjecture through
+\texorpdfstring{$2883\cdot 2^{64}-1$}{2883 times 2^64 minus 1}}
+\author{Zim (age 10)}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A local GPU computation reports that the only powers $2^n$ with no digit
+$2$ in base three, for $0\le n\le 53{,}181{,}963{,}164{,}504{,}637{,}308{,}927$,
+are $1$, $4$, and $256$. A second TreeSearch run covered the same 2,883
+blocks of $2^{64}$ exponents and reported no counterexamples or unresolved
+candidates. Both runs used TreeSearch. Independent replication is pending.
+\end{abstract}
+
+\section{Result}
+Erd\H{o}s asked whether powers of two other than $1$, $4$, and $256$ can have
+a ternary expansion consisting entirely of zeros and ones
+\cite{erdos,tracker}. Ullberg's revised preprint reports verification through
+\cite{ullberg}
+\[
+3^{47}+2\cdot3^{37}=26{,}589{,}714{,}926{,}769{,}285{,}282{,}513.
+\]
+The TreeSearch checkpoint records an inclusive endpoint of
+\[
+2883\cdot2^{64}-1=53{,}181{,}963{,}164{,}504{,}637{,}308{,}927,
+\]
+about twice that bound.
+
+\section{Method}
+For $k\ge 1$, the order of $2$ modulo $3^k$ is $2\cdot3^{k-1}$. Indeed,
+$2^2=1+3$, and cubing $1+u3^k$ for $3\nmid u$ increases the $3$-adic
+valuation of its difference from one by one. Thus exponents in the same
+residue class modulo this order give the same final $k$ ternary digits.
+When lifting to the next digit, the three possible exponent classes yield
+all three values for that digit. The class with digit $2$ can be discarded.
+
+The CUDA search shares initial residue classes across blocks. At depth 39,
+adding one period multiplies the residue by $1+c3^{39}$ modulo $3^{78}$.
+For a residue written $\ell+3^{39}h$, this leaves $\ell$ unchanged and
+advances $h$ by $c\ell$ modulo $3^{39}$. This lets the cross-block kernel
+screen repeats using tabulated branch masks and modular arithmetic.
+Survivors go through additional exact digit checks, with CPU modular
+exponentiation for the remaining candidates. The current source defers and
+lists any candidate that reaches the configured depth ceiling without a
+digit $2$. For a search starting at zero, block $b$ is
+$[b2^{64},(b+1)2^{64}-1]$.
+
+\section{Run evidence and reproduction}
+The final checkpoint records 2,883 processed blocks, 26,990,270 CPU checks,
+and 12,828.84 seconds of accumulated search time on an NVIDIA GeForce
+RTX 5060 Ti. The run directory contained no deferred candidate files.
+The checkpoint is a summary of a resumed run. It does not include a
+per-block transcript or pin the source revision of each group.
+The higher-digit GPU filter was introduced during the run, so the CPU
+candidate total combines groups screened to different depths.
+The interactive reference bound was $3^{47}+3^{27}-1$ when the run
+was configured. The endpoint above is computed from the completed
+block count.
+
+The second run's checkpoint records all 2,883 blocks completed, 311
+CPU candidate checks, and 12,791.01 seconds of accumulated search time.
+The operator reported zero unresolved candidates and no counterexample.
+No deferred files were present in the run directory when this checkpoint
+was collected. The bundle includes both checkpoints. The second
+checkpoint captures completion and counts. It lacks per-block output
+and an exact source hash for the run. The accompanying source snapshot
+passed a short GPU smoke test.
+
+The full-range reproduction command is
+\begin{verbatim}
+python -B erdos-ternary-gpu.py 53181963164504637308927
+\end{verbatim}
+The extension-only command in PowerShell is
+\begin{verbatim}
+$first = '26589714926769285282514'
+$last = '53181963164504637308927'
+python -B erdos-ternary-gpu.py --start $first $last
+\end{verbatim}
+The accompanying README specifies the dependencies and expected smoke-test
+output. The computational result concerns a finite interval. The general
+conjecture remains open.
+
+\paragraph{AI disclosure.}
+OpenAI Codex assisted with algorithm design, implementation, local
+testing, and drafting this manuscript. Models used included GPT-6.2-sol
+and GPT-6.3-astra. The reported computation ran on Zim's hardware.
+Independent replication is pending.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, Some unconventional problems in number
+theory, \emph{Mathematics Magazine} 52 (1979), 67--70.
+\href{https://doi.org/10.1080/0025570X.1979.11976756}{DOI}.
+\bibitem{tracker} T. F. Bloom, Erd\H{o}s Problem 406.
+\url{https://www.erdosproblems.com/406}.
+\bibitem{ullberg} P. Ullberg, Verified intervals and restrictions on
+exceptional exponents for powers of two in base three, aiXiv:2612.01791v3
+(2026). \url{https://aixiv.online/abs/2612.01791}.
+\end{thebibliography}
+\end{document}

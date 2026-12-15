@@ -1,0 +1,3 @@
+Full blocks from zero,BlockSearch seconds,TreeSearch seconds,Speedup,TreeSearch candidates,TreeSearch SHA-256 sorted 128-bit LE offsets,Comparison
+2,48.1,31.512,1.526,508020,96e246798c34ba5f13730cafbe1d85cb8198422da97a0e01944dd70f95dc8b40,"Baseline split from 4-block run, counts match"
+4,95.788,40.228,2.381,1017166,7f97e32273b991d213dba2e0afdc113f6a69e7b61ac3e889b18693f4986467c3,"Separate runs, SHA-256 matches"

@@ -1,0 +1,17 @@
+Fresh short run from the release source. This is a smoke test, not the historical full-run console transcript.
+3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]
+CuPy 14.2.0 NumPy 2.4.4 gmpy2 2.3.0
+CUDA runtime 13020 driver API 13030
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 5060 Ti, 610.88, 16311 MiB
+Blocks 1 through 1 of 1
+  Higher-digit GPU filter: checking 3 candidates through digit 114.
+  Higher-digit GPU filter: 3 candidates remain.
+  CPU verification: checking 3 GPU candidates.
+Known exception: 2^0
+Known exception: 2^2
+Known exception: 2^8
+Verified exponents 0 through 1,000 (inclusive). No counterexample found.
+  Processed 1/1 blocks in 0.7s.
+Search complete. Total search time: 0h 00m 01s
+GPU survivors checked on CPU: 3.

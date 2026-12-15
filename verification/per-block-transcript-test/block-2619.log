@@ -1,0 +1,14 @@
+Block 2619 (48312022729045315682304 through 48330469473119025233919, inclusive).
+Started UTC: 2026-12-14T01:26:08.917863+00:00
+Blocks 1 through 1 of 1
+  GPU search 36% complete (8.1s)
+  GPU search 72% complete (16.3s)
+  Higher-digit GPU filter: checking 253,391 candidates through digit 114.
+  Higher-digit GPU filter: 0 candidates remain.
+  CPU verification: checking 0 GPU candidates.
+Verified exponents 48,312,022,729,045,315,682,304 through 48,330,469,473,119,025,233,919 (inclusive). No counterexample found.
+  Processed 1/1 blocks in 23.6s.
+Search complete. Total search time: 0h 00m 24s
+GPU survivors checked on CPU: 0.
+Finished UTC: 2026-12-14T01:26:32.485796+00:00
+Exit code: 0

@@ -1,0 +1,18 @@
+Command: python -B random-blocks.py --seed 42 --output-dir <test directory>, with 1 entered at the prompt.
+How many random blocks? Enter q to quit. > Sampling 1 distinct blocks. Seed 42.
+Run manifest: random-block-smoke-result.json
+
+Sample 1/1, block 2,053,695,854,357,871,005
+Blocks 1 through 1 of 1
+  GPU search 34% complete (8.1s)
+  GPU search 70% complete (16.3s)
+  Higher-digit GPU filter: checking 254,888 candidates through digit 114.
+  Higher-digit GPU filter: 0 candidates remain.
+  CPU verification: checking 0 GPU candidates.
+Verified exponents 37,884,001,830,577,931,394,614,431,378,917,294,080 through 37,884,001,830,577,931,413,061,175,452,626,845,695 (inclusive). No counterexample found.
+  Processed 1/1 blocks in 24.1s.
+Search complete. Total search time: 0h 00m 24s
+GPU survivors checked on CPU: 0.
+
+Finished 1 sampled blocks in 0h 00m 24s.
+Blocks with unresolved candidates: 0. Results: random-block-smoke-result.json
